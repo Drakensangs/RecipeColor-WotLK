@@ -229,7 +229,7 @@ function RecipeColor.InitCompat(isKnownRecipeFn, getFromLinkFn, hookGlobalFn, is
 									for j = 1, RecipeColor_ScanTooltip:NumLines() do
 										local line = _G["RecipeColor_ScanTooltipTextLeft" .. j]
 										local text = line and line:GetText()
-										if text and string.find(text, "Already known") then
+										if text and string.find(text, ITEM_SPELL_KNOWN, 1, true) then
 											slot.icon:SetVertexColor(0, 1, 0)
 											break
 										end
@@ -263,7 +263,7 @@ function RecipeColor.InitCompat(isKnownRecipeFn, getFromLinkFn, hookGlobalFn, is
 						for j = 1, RecipeColor_ScanTooltip:NumLines() do
 							local line = _G["RecipeColor_ScanTooltipTextLeft" .. j]
 							local text = line and line:GetText()
-							if text and string.find(text, "Already known") then
+							if text and string.find(text, ITEM_SPELL_KNOWN, 1, true) then
 								SetItemButtonTextureVertexColor(button, 0, 1, 0)
 								break
 							end
@@ -741,7 +741,7 @@ function RecipeColor.InitCompat(isKnownRecipeFn, getFromLinkFn, hookGlobalFn, is
 				return
 			end
 
-			if itemclass ~= "Recipe" then
+			if itemclass ~= RecipeColor.RECIPE_CLASS then
 				-- Not a recipe — clear any stale tracking entry.
 				if button.rcKnownRecipe ~= nil or button.rcLink ~= nil then
 					local key = button.bagID and button.slotID

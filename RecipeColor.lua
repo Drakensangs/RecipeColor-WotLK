@@ -1,5 +1,8 @@
 RecipeColor = {}
 
+-- Localized name of the "Recipe" item class (9th auction house class in 3.3.5).
+RecipeColor.RECIPE_CLASS = select(9, GetAuctionItemClasses())
+
 -- Returns the numeric item ID from a hyperlink string, or -1 if not found.
 local function GetFromLink(link)
 	if link ~= nil then
@@ -20,7 +23,7 @@ local function IsKnownRecipeByLink(link)
 	for i = 1, numLines do
 		local line = ScanTooltipLines[i]
 		local text = line and line:GetText()
-		if text and string.find(text, "Already known") then
+		if text and string.find(text, ITEM_SPELL_KNOWN, 1, true) then
 			return true
 		end
 	end
@@ -53,7 +56,7 @@ local function IsKnownRecipe(bag, slot)
 	for i = 1, numLines do
 		local line = ScanTooltipLines[i]
 		local text = line and line:GetText()
-		if text and string.find(text, "Already known") then
+		if text and string.find(text, ITEM_SPELL_KNOWN, 1, true) then
 			return true
 		end
 	end
@@ -61,13 +64,13 @@ local function IsKnownRecipe(bag, slot)
 end
 
 -- Returns true if the link belongs to the "Recipe" item class.
--- GetItemInfo index 6 = itemType (localized string, "Recipe" in English).
+-- GetItemInfo index 6 = itemType (localized string).
 local function IsRecipeItem(link)
 	if not link then return false end
 	local itemid = GetFromLink(link)
 	if itemid == -1 then return false end
 	local _, _, _, _, _, itemtype = GetItemInfo(itemid)
-	return itemtype == "Recipe"
+	return itemtype == RecipeColor.RECIPE_CLASS
 end
 
 -- Colors one container slot button green if it holds a known recipe.
@@ -242,7 +245,7 @@ function RecipeColor:ColorKnownRecipesInLoot()
 					for j = 1, RecipeColor_ScanTooltip:NumLines() do
 						local line = ScanTooltipLines[j]
 						local text = line and line:GetText()
-						if text and string.find(text, "Already known") then
+						if text and string.find(text, ITEM_SPELL_KNOWN, 1, true) then
 							SetItemButtonTextureVertexColor(button, 0, 1, 0)
 							break
 						end
@@ -272,7 +275,7 @@ function RecipeColor:ColorKnownRecipesInTrade()
 			for i = 1, RecipeColor_ScanTooltip:NumLines() do
 				local line = ScanTooltipLines[i]
 				local text = line and line:GetText()
-				if text and string.find(text, "Already known") then
+				if text and string.find(text, ITEM_SPELL_KNOWN, 1, true) then
 					SetItemButtonTextureVertexColor(pb, 0, 1, 0)
 					break
 				end
@@ -286,7 +289,7 @@ function RecipeColor:ColorKnownRecipesInTrade()
 			for i = 1, RecipeColor_ScanTooltip:NumLines() do
 				local line = ScanTooltipLines[i]
 				local text = line and line:GetText()
-				if text and string.find(text, "Already known") then
+				if text and string.find(text, ITEM_SPELL_KNOWN, 1, true) then
 					SetItemButtonTextureVertexColor(rb, 0, 1, 0)
 					break
 				end
